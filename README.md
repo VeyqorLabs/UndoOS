@@ -1,8 +1,8 @@
 # UndoOS
 
-**Encrypted local file recovery by VEYQOR.**
+**Encrypted local file recovery for Windows by VEYQOR.**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.1-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 UndoOS records versions of regular files inside a selected workspace and exports earlier versions without replacing existing files. It runs locally and has no runtime network or telemetry functionality.
@@ -15,12 +15,34 @@ UndoOS records versions of regular files inside a selected workspace and exports
 - Encrypted file contents, filenames and version timestamps using AES-256-GCM.
 - Scrypt passphrase derivation and keyed SHA-256 content deduplication.
 - Version history, deletion detection and recovery to a new file.
-- Private vault permissions, exclusive output creation and authenticated decryption.
+- Platform-specific vault permissions, exclusive output creation and authenticated decryption.
 - No required accounts, cloud services or elevated privileges during operation.
 
-## Quick start
+## Windows quick start
 
-Requires Python 3.12 (tested on Linux). POSIX filesystem support is required. macOS is unverified and native Windows is unsupported in this release.
+Use Python 3.13 on Windows with a local NTFS folder. Open PowerShell in the extracted project folder. No WSL or administrator access is required.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+New-Item -ItemType Directory -Path .\demo -ErrorAction Stop
+New-Item -ItemType File -Path .\demo\sample.txt -Value 'first version'
+.\.venv\Scripts\python.exe .\undoos.py .\demo watch
+```
+
+Use a fresh demo folder. Enter a unique passphrase of at least 12 characters. Wait for a saved count of 1. Edit the file, wait for the next save and press Ctrl+C. Reuse the same passphrase for history and recovery.
+
+```powershell
+.\.venv\Scripts\python.exe .\undoos.py .\demo history
+.\.venv\Scripts\python.exe .\undoos.py .\demo recover --version 1 --output .\restored.txt
+Get-Content .\restored.txt
+```
+
+Choose the actual version ID from history. Recover into a trusted private directory. Output files inherit Windows permissions from their destination. Keep the vault under your private profile at `%USERPROFILE%\.undoos-v01`. Use local files outside cloud sync folders. Junctions and other reparse points are excluded. Existing Windows directory permissions are not audited.
+
+## Linux quick start
+
+Use Python 3.12 or 3.13. macOS is unverified.
 
 ```sh
 python3 -m venv .venv

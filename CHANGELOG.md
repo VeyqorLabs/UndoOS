@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — Windows preview
+
+- Run the CLI directly in Windows PowerShell using Python 3.13.
+- Skip reparse points and case-insensitive secret paths. Refuse alternate data stream exports.
+- Exercise Windows and Linux in GitHub Actions.
+
 ## 0.1.0 — initial hardened release
 
 - Encrypted vault, keyed deduplication and authenticated version metadata.

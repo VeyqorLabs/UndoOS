@@ -44,3 +44,9 @@ PASS: sample contents and filename absent from raw database
 PASS: recovery output mode 0600
 
 CI configuration provided but remote CI not executed. No independent audit or full dependency vulnerability scan.
+
+v0.1.1 Windows preview
+GitHub Actions https://github.com/VeyqorLabs/UndoOS/actions/runs/51930707081
+Windows Server 2025, Python 3.13: 21 passed, 7 POSIX-specific tests skipped.
+Linux: 25 passed, 3 Windows-specific tests skipped.
+Windows 11 desktop testing remains pending.
