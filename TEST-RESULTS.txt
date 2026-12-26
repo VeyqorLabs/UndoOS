@@ -1,0 +1,46 @@
+test_binary_and_empty (test_undoos.RecoveryTests.test_binary_and_empty) ... ok
+test_ciphertext_tamper (test_undoos.RecoveryTests.test_ciphertext_tamper) ... ok
+test_cli_roundtrip (test_undoos.RecoveryTests.test_cli_roundtrip) ... ok
+test_dedup (test_undoos.RecoveryTests.test_dedup) ... ok
+test_links_skipped (test_undoos.RecoveryTests.test_links_skipped) ... ok
+test_missing_content (test_undoos.RecoveryTests.test_missing_content) ... ok
+test_no_deletion_after_failed_scan (test_undoos.RecoveryTests.test_no_deletion_after_failed_scan) ... ok
+test_no_network_during_operations (test_undoos.RecoveryTests.test_no_network_during_operations) ... ok
+test_no_overwrite (test_undoos.RecoveryTests.test_no_overwrite) ... ok
+test_oversize_fifo (test_undoos.RecoveryTests.test_oversize_fifo) ... ok
+test_plaintext_absent (test_undoos.RecoveryTests.test_plaintext_absent) ... ok
+test_private_output (test_undoos.RecoveryTests.test_private_output) ... ok
+test_race_symlink (test_undoos.RecoveryTests.test_race_symlink) ... ok
+test_reopen (test_undoos.RecoveryTests.test_reopen) ... ok
+test_secret_defaults (test_undoos.RecoveryTests.test_secret_defaults) ... ok
+test_short_passphrase (test_undoos.RecoveryTests.test_short_passphrase) ... ok
+test_symlink_destination (test_undoos.RecoveryTests.test_symlink_destination) ... ok
+test_transaction_on_read_failure (test_undoos.RecoveryTests.test_transaction_on_read_failure) ... ok
+test_vault_destination (test_undoos.RecoveryTests.test_vault_destination) ... ok
+test_vault_permissions (test_undoos.RecoveryTests.test_vault_permissions) ... ok
+test_version_delete_restore (test_undoos.RecoveryTests.test_version_delete_restore) ... ok
+test_version_metadata_tamper (test_undoos.RecoveryTests.test_version_metadata_tamper) ... ok
+test_version_swap (test_undoos.RecoveryTests.test_version_swap) ... ok
+test_workspace_vault_overlap (test_undoos.RecoveryTests.test_workspace_vault_overlap) ... ok
+test_wrong_passphrase (test_undoos.RecoveryTests.test_wrong_passphrase) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 7.826s
+
+OK
+
+Retest: Linux, Python 3.12.16, cryptography 50.0.0.
+25 tests passed again in 8.188 seconds.
+pip check: No broken requirements found.
+Live CLI test in temporary workspace (real terminal subprocess):
+PASS: live watch captured original
+PASS: live watch captured modified version
+PASS: live watch detected deletion
+PASS: history shows three events
+PASS: recovered original, SHA-256 = 856e54848e78abca0adc22b28a8fba5286b493525474dda1da06520d79c10928
+PASS: overwrite denied
+PASS: incorrect passphrase denied
+PASS: sample contents and filename absent from raw database
+PASS: recovery output mode 0600
+
+CI configuration provided but remote CI not executed. No independent audit or full dependency vulnerability scan.
