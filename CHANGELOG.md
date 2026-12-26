@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — Desktop preview
+
+- Add a desktop vault, history and recovery interface.
+- Build a per-user Windows installer and test installation, recovery and uninstall in CI.
+
 ## 0.1.1 — Windows preview
 
 - Run the CLI directly in Windows PowerShell using Python 3.13.

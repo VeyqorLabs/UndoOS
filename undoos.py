@@ -1,4 +1,4 @@
-"""UndoOS v0.1.1: local encrypted file recovery."""
+"""UndoOS v0.1.2: local encrypted file recovery."""
 import argparse
 import contextlib
 import getpass
@@ -16,7 +16,7 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 WINDOWS = os.name == "nt"
 if WINDOWS:
     if sys.version_info < (3, 13):

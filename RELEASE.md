@@ -1,4 +1,4 @@
-# UndoOS v0.1.1 · Preview
+# UndoOS v0.1.2 · Preview
 
 UndoOS saves encrypted versions of files in a folder you choose. After an accidental edit or deletion, select an earlier version and export it to a fresh path.
 
@@ -12,4 +12,4 @@ This preview uses a separate encrypted vault. Older plaintext history stays on d
 
 ## Test coverage
 
-The [earlier Linux test log](TEST-RESULTS.txt) covers file recovery, password rejection, altered data and permission checks. See the [security limitations](SECURITY.md) before use. This is an experimental CLI with a 20 MiB per-file limit.
+The [earlier Linux test log](TEST-RESULTS.txt) covers file recovery, password rejection, altered data and permission checks. See the [security limitations](SECURITY.md) before use. This is an experimental desktop and CLI preview with a 20 MiB per-file limit.
