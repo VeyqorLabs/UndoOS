@@ -109,6 +109,7 @@ class RecoveryTests(unittest.TestCase):
             self.v.recover(1, dest)
         self.assertEqual(dest.read_bytes(), b"keep")
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_symlink_destination(self):
         self.write("a")
         self.v.scan()
@@ -125,6 +126,7 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.v.recover(1, self.v.store / "out")
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_links_skipped(self):
         secret = self.base / "external"
         secret.write_bytes(b"external confidential")
@@ -140,6 +142,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.v.scan()["skipped"], 5)
         self.assertEqual(self.v.history(), [])
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_oversize_fifo(self):
         with (self.root / "large").open("wb") as f:
             f.truncate(MAX_FILE + 1)
@@ -147,6 +150,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.v.scan()["skipped"], 2)
         self.assertEqual(self.v.history(), [])
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_transaction_on_read_failure(self):
         self.write("a")
         self.write("b")
@@ -161,6 +165,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.v.history(), [])
         self.assertEqual(self.v.db.execute("SELECT count(*) FROM blobs").fetchone()[0], 0)
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_race_symlink(self):
         p = self.write("a")
         target = self.base / "secret"
@@ -176,6 +181,7 @@ class RecoveryTests(unittest.TestCase):
                 self.v.scan()
         self.assertEqual(self.v.history(), [])
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_vault_permissions(self):
         self.assertEqual(self.v.store.stat().st_mode & 0o777, 0o700)
         self.assertEqual((self.v.store / "vault.sqlite").stat().st_mode & 0o777, 0o600)
@@ -183,6 +189,7 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Vault(self.root, PASS, self.base / "vault")
 
+    @unittest.skipIf(os.name == "nt", "POSIX-specific filesystem test")
     def test_private_output(self):
         self.write("a")
         self.v.scan()
@@ -232,6 +239,42 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(main([str(self.root), "history"]), 0)
                 self.assertEqual(main([str(self.root), "recover", "--version", "1", "--output", str(self.base / "cli")]), 0)
         self.assertEqual((self.base / "cli").read_bytes(), b"example")
+
+    @unittest.skipUnless(os.name == "nt", "Windows only")
+    def test_windows_junction(self):
+        import subprocess
+        outside = self.base / "external"
+        outside.mkdir()
+        (outside / "secret").write_bytes(b"private")
+        link = self.root / "junction"
+        subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(outside)], check=True)
+        self.assertEqual(self.v.scan()["skipped"], 1)
+        self.assertEqual(self.v.history(), [])
+        with self.assertRaises(ValueError):
+            Vault(link, PASS, self.base / "vault")
+
+    @unittest.skipUnless(os.name == "nt", "Windows only")
+    def test_windows_exclusions(self):
+        self.write(".ENV.Dev")
+        self.write(".GIT/config")
+        f = self.write("linked")
+        os.link(f, self.base / "other")
+        with self.write("huge").open("wb") as stream:
+            stream.truncate(MAX_FILE + 1)
+        self.assertEqual(self.v.scan()["skipped"], 4)
+        self.assertEqual(self.v.history(), [])
+
+    @unittest.skipUnless(os.name == "nt", "Windows only")
+    def test_windows_output_and_rollback(self):
+        self.write("a")
+        self.v.scan()
+        with self.assertRaises(ValueError):
+            self.v.recover(1, self.base / "out:stream")
+        self.write("b")
+        with patch("windows_fs.read_fd", side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                self.v.scan()
+        self.assertEqual(len(self.v.history()), 1)
 
 if __name__ == "__main__":
     unittest.main()
