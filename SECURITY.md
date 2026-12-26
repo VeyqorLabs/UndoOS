@@ -2,7 +2,7 @@
 
 ## Supported version
 
-0.1.1 is an experimental release. Keep dependencies up to date and maintain an independent backup.
+0.1.2 is an experimental release. Keep dependencies up to date and maintain an independent backup.
 
 ## Report privately
 

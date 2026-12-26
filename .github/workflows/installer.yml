@@ -1,0 +1,39 @@
+name: Windows installer
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt pyinstaller==6.16.0
+      - run: python desktop.py --smoke-test
+      - run: python -m PyInstaller --noconfirm --windowed --name UndoOS desktop.py
+      - name: Compile installer
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" setup.iss
+      - name: Install, launch, recover and uninstall
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dir = Join-Path $env:RUNNER_TEMP "UndoOS Test"
+          function Invoke-Checked($file, $parameters) {
+            $proc = Start-Process -FilePath $file -ArgumentList $parameters -Wait -PassThru
+            if ($proc.ExitCode -ne 0) { throw "$file returned $($proc.ExitCode)" }
+          }
+          Invoke-Checked ".\installer\UndoOS-Setup-0.1.2.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=`"$dir`""
+          Invoke-Checked "$dir\UndoOS.exe" "--smoke-test"
+          Invoke-Checked "$dir\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+          if (Test-Path "$dir\UndoOS.exe") { throw "Uninstall failed" }
+          Get-FileHash installer\*.exe | Format-List
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: UndoOS-Windows-Setup
+          path: installer/*.exe
+          if-no-files-found: error

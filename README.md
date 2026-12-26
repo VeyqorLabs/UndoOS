@@ -2,7 +2,7 @@
 
 **Encrypted local file recovery for Windows by VEYQOR.**
 
-[![Version](https://img.shields.io/badge/version-0.1.1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.2-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 UndoOS records versions of regular files inside a selected workspace and exports earlier versions without replacing existing files. It runs locally and has no runtime network or telemetry functionality.
@@ -17,6 +17,12 @@ UndoOS records versions of regular files inside a selected workspace and exports
 - Version history, deletion detection and recovery to a new file.
 - Platform-specific vault permissions, exclusive output creation and authenticated decryption.
 - No required accounts, cloud services or elevated privileges during operation.
+
+## Windows desktop preview
+
+Run `python desktop.py` with the dependencies installed. Choose a local folder, open a vault, then start watching. Select a saved version and recover it under a new name. Lock the vault before leaving. Large scans can temporarily freeze the window.
+
+The Windows installer workflow builds an unsigned per-user setup executable. Download the UndoOS-Windows-Setup artifact from a successful Windows installer run on main and extract it. Uninstalling leaves encrypted history in your user profile. Do not bypass OS security warnings.
 
 ## Windows quick start
 
@@ -73,6 +79,6 @@ See [test results](TEST-RESULTS.txt) and [security](SECURITY.md).
 
 ## Limitations
 
-Polling can miss intermediate changes and is not a filesystem snapshot. Files over 20 MiB, symlinks, hard-linked files, other-device entries and certain secret/dependency paths are skipped. Secret exclusions are incomplete. Store growth is unbounded. File permissions, directory structure, applications and operating-system settings are not restored. A failed output write may leave a partial new file. This version is incompatible with the original unencrypted vault. Do not delete old backups. No GUI, REST API, native Rust engine or full system rollback in this release.
+Polling can miss intermediate changes and is not a filesystem snapshot. Files over 20 MiB, symlinks, hard-linked files, other-device entries and certain secret/dependency paths are skipped. Secret exclusions are incomplete. Store growth is unbounded. File permissions, directory structure, applications and operating-system settings are not restored. A failed output write may leave a partial new file. This version is incompatible with the original unencrypted vault. Do not delete old backups. No REST API, native Rust engine or full system rollback in this release.
 
 See [privacy](PRIVACY.md), [contributing](CONTRIBUTING.md) and [licence](LICENSE).
